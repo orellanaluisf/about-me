@@ -1,27 +1,169 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-	<title>About me</title>
-	<link rel="stylesheet" type="text/css" href="main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA Player Manager - Ultimate Team</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-	<div>
-	<h1>
-		Luis F. Orellana
-	</h1> 
-	I'm an aspiring full stack web developer. I love coding, playing, coaching and refereeing futsal.
-	<h2>
-		Skills
-	</h2>
-	<ul>
-		<li>HTML</li>
-		<li>CSS</li>
-		<li>JavaScript</li>
-		<li>jQuery</li>
-	</ul>
-		<h2>Contact Info</h2>
-		Facebook: <a href="https://www.facebook.com/NaplesFutsal/" > Naples Futsal </a>
-	</div>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>⚽ FIFA PLAYER MANAGER</h1>
+                <p class="subtitle">Create, Manage & Compare Your Ultimate Team</p>
+            </div>
+        </header>
 
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="add-player">➕ Agregar Jugador</button>
+            <button class="tab-btn" data-tab="players-list">👥 Lista de Jugadores</button>
+            <button class="tab-btn" data-tab="compare">⚖️ Comparar Jugadores</button>
+        </nav>
+
+        <!-- Tab Content: Add Player -->
+        <div id="add-player" class="tab-content active">
+            <div class="form-container">
+                <h2>✨ Crear Nuevo Jugador</h2>
+                <form id="playerForm">
+                    <!-- Información Personal -->
+                    <div class="form-section">
+                        <h3>📋 Información Personal</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Nombre Completo *</label>
+                                <input type="text" id="fullName" required placeholder="Ej: Cristiano Ronaldo">
+                            </div>
+                            <div class="form-group">
+                                <label for="birthPlace">Lugar de Nacimiento *</label>
+                                <input type="text" id="birthPlace" required placeholder="Ej: Funchal">
+                            </div>
+                            <div class="form-group">
+                                <label for="birthCountry">País de Nacimiento *</label>
+                                <input type="text" id="birthCountry" required placeholder="Ej: Portugal">
+                            </div>
+                            <div class="form-group">
+                                <label for="preferredFoot">Pierna Hábil *</label>
+                                <select id="preferredFoot" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Derecha">Derecha</option>
+                                    <option value="Izquierda">Izquierda</option>
+                                    <option value="Ambas">Ambas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Características Físicas -->
+                    <div class="form-section">
+                        <h3>💪 Características Físicas</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="height">Altura (cm) *</label>
+                                <input type="number" id="height" required min="150" max="220" placeholder="Ej: 187">
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Peso (kg) *</label>
+                                <input type="number" id="weight" required min="50" max="120" placeholder="Ej: 83">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Habilidades (0-99) -->
+                    <div class="form-section">
+                        <h3>⭐ Habilidades (0-99)</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="pace">Velocidad: <span id="paceValue">75</span></label>
+                                <input type="range" id="pace" min="0" max="99" value="75" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label for="stamina">Resistencia: <span id="staminaValue">75</span></label>
+                                <input type="range" id="stamina" min="0" max="99" value="75" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label for="jumping">Salto Alto: <span id="jumpingValue">75</span></label>
+                                <input type="range" id="jumping" min="0" max="99" value="75" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label for="dribbling">Regate: <span id="dribblingValue">75</span></label>
+                                <input type="range" id="dribbling" min="0" max="99" value="75" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label for="shooting">Fuerza de Disparo: <span id="shootingValue">75</span></label>
+                                <input type="range" id="shooting" min="0" max="99" value="75" class="slider">
+                            </div>
+                            <div class="form-group">
+                                <label for="passing">Pase: <span id="passingValue">75</span></label>
+                                <input type="range" id="passing" min="0" max="99" value="75" class="slider">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historial de Clubes -->
+                    <div class="form-section">
+                        <h3>🏆 Historial de Clubes</h3>
+                        <div class="form-group">
+                            <label for="clubHistory">Clubes Anteriores</label>
+                            <textarea id="clubHistory" rows="3" placeholder="Ej: Sporting CP (2002-2003), Manchester United (2003-2009)"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="currentClub">Club Actual *</label>
+                            <input type="text" id="currentClub" required placeholder="Ej: Al Nassr">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">🎮 Crear Jugador</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab Content: Players List -->
+        <div id="players-list" class="tab-content">
+            <div class="players-grid" id="playersGrid">
+                <!-- Player cards will be inserted here -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>⚽ No hay jugadores creados aún</p>
+                <p>¡Crea tu primer jugador en la pestaña "Agregar Jugador"!</p>
+            </div>
+        </div>
+
+        <!-- Tab Content: Compare Players -->
+        <div id="compare" class="tab-content">
+            <div class="compare-container">
+                <h2>⚖️ Comparar Jugadores</h2>
+                <div class="compare-selectors">
+                    <div class="form-group">
+                        <label for="player1Select">Jugador 1</label>
+                        <select id="player1Select">
+                            <option value="">Seleccionar jugador...</option>
+                        </select>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="form-group">
+                        <label for="player2Select">Jugador 2</label>
+                        <select id="player2Select">
+                            <option value="">Seleccionar jugador...</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="comparisonResult" class="comparison-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Player Details -->
+    <div id="playerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>

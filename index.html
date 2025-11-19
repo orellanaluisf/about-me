@@ -1,27 +1,572 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<title>About me</title>
-	<link rel="stylesheet" type="text/css" href="main.css">
-</head>
-<body>
-	<div>
-	<h1>
-		Luis F. Orellana
-	</h1> 
-	I'm an aspiring full stack web developer. I love coding, playing, coaching and refereeing futsal.
-	<h2>
-		Skills
-	</h2>
-	<ul>
-		<li>HTML</li>
-		<li>CSS</li>
-		<li>JavaScript</li>
-		<li>jQuery</li>
-	</ul>
-		<h2>Contact Info</h2>
-		Facebook: <a href="https://www.facebook.com/NaplesFutsal/" > Naples Futsal </a>
-	</div>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radar Scout | Perfil estilo FIFA 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Laboratorio de talentos</p>
+        <h1>Radar Scout</h1>
+        <p>
+          Ingresa las métricas clave de un jugador y genera una ficha estilo
+          FIFA&nbsp;26 con radar de habilidades, comparaciones internas y datos
+          biográficos listos para compartir.
+        </p>
+        <div class="hero__ideas">
+          <strong>Ideas extra:</strong>
+          <span>Historial de crecimiento por temporada</span>
+          <span>Integración con scouting del club</span>
+          <span>Exportar como imagen o PDF</span>
+        </div>
+      </div>
+    </header>
 
-</body>
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel__header">
+          <h2>Captura de datos</h2>
+          <p>Completa el perfil del jugador para visualizarlo en segundos.</p>
+        </div>
+        <form id="playerForm" class="player-form">
+          <div class="fieldset">
+            <h3>Datos personales</h3>
+            <label>
+              <span>Nombre completo</span>
+              <input type="text" name="fullName" required />
+            </label>
+            <div class="grid grid--two">
+              <label>
+                <span>Altura (cm)</span>
+                <input
+                  type="number"
+                  name="height"
+                  min="130"
+                  max="230"
+                  placeholder="184"
+                  required
+                />
+              </label>
+              <label>
+                <span>Peso (kg)</span>
+                <input
+                  type="number"
+                  name="weight"
+                  min="45"
+                  max="130"
+                  placeholder="78"
+                  required
+                />
+              </label>
+            </div>
+            <div class="grid grid--two">
+              <label>
+                <span>Lugar de nacimiento</span>
+                <input type="text" name="birthPlace" placeholder="Rosario" />
+              </label>
+              <label>
+                <span>País</span>
+                <input type="text" name="birthCountry" placeholder="Argentina" />
+              </label>
+            </div>
+            <div class="grid grid--two">
+              <label>
+                <span>Club actual</span>
+                <input type="text" name="currentClub" placeholder="Inter Miami" />
+              </label>
+              <label>
+                <span>Pierna más hábil</span>
+                <select name="strongFoot" required>
+                  <option value="Derecha">Derecha</option>
+                  <option value="Izquierda">Izquierda</option>
+                  <option value="Ambidiestro">Ambidiestro</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Historial de clubes (usa ; para separar)</span>
+              <textarea
+                name="clubHistory"
+                rows="2"
+                placeholder="FC Barcelona (2013-2021); PSG (2021-2023)"
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="fieldset">
+            <h3>Habilidades (0-99)</h3>
+            <div class="skills-grid">
+              <label class="skill">
+                <span>Velocidad</span>
+                <div class="skill__range">
+                  <input
+                    type="range"
+                    min="1"
+                    max="99"
+                    value="78"
+                    name="speed"
+                    class="skill-range"
+                    data-display="speedVal"
+                  />
+                  <span class="skill__value" id="speedVal">78</span>
+                </div>
+              </label>
+              <label class="skill">
+                <span>Resistencia</span>
+                <div class="skill__range">
+                  <input
+                    type="range"
+                    min="1"
+                    max="99"
+                    value="82"
+                    name="stamina"
+                    class="skill-range"
+                    data-display="staminaVal"
+                  />
+                  <span class="skill__value" id="staminaVal">82</span>
+                </div>
+              </label>
+              <label class="skill">
+                <span>Salto</span>
+                <div class="skill__range">
+                  <input
+                    type="range"
+                    min="1"
+                    max="99"
+                    value="74"
+                    name="jump"
+                    class="skill-range"
+                    data-display="jumpVal"
+                  />
+                  <span class="skill__value" id="jumpVal">74</span>
+                </div>
+              </label>
+              <label class="skill">
+                <span>Regate</span>
+                <div class="skill__range">
+                  <input
+                    type="range"
+                    min="1"
+                    max="99"
+                    value="88"
+                    name="dribble"
+                    class="skill-range"
+                    data-display="dribbleVal"
+                  />
+                  <span class="skill__value" id="dribbleVal">88</span>
+                </div>
+              </label>
+              <label class="skill">
+                <span>Fuerza de disparo</span>
+                <div class="skill__range">
+                  <input
+                    type="range"
+                    min="1"
+                    max="99"
+                    value="86"
+                    name="shotPower"
+                    class="skill-range"
+                    data-display="shotVal"
+                  />
+                  <span class="skill__value" id="shotVal">86</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Guardar jugador</button>
+            <button type="reset" id="resetForm" class="btn btn--ghost">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="panel__header">
+          <h2>Ficha dinámica</h2>
+          <p>Visualiza habilidades, biografía y comparaciones estilo carta Ultimate.</p>
+        </div>
+
+        <div class="highlight-grid">
+          <article class="player-card" id="selectedPlayerCard">
+            <p class="placeholder">Registra un jugador para iniciar.</p>
+          </article>
+
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <h3>Radar de habilidades</h3>
+              <p>Velocidad vs potencia vs técnica.</p>
+            </div>
+            <canvas id="playerRadar" width="320" height="320" aria-label="Radar de habilidades"></canvas>
+          </div>
+        </div>
+
+        <section class="list-section">
+          <div class="section-heading">
+            <h3>Plantilla guardada</h3>
+            <p>Selecciona un jugador para ver su radar.</p>
+          </div>
+          <div id="playerList" class="player-list">
+            <p class="empty-state">Aún no hay jugadores registrados.</p>
+          </div>
+        </section>
+
+        <section class="comparison">
+          <div class="section-heading">
+            <h3>Comparador FIFA 26</h3>
+            <p>Enfrenta dos perfiles del mismo club o rivales directos.</p>
+          </div>
+          <div class="grid grid--two">
+            <label>
+              <span>Jugador A</span>
+              <select id="playerASelect">
+                <option value="">Selecciona</option>
+              </select>
+            </label>
+            <label>
+              <span>Jugador B</span>
+              <select id="playerBSelect">
+                <option value="">Selecciona</option>
+              </select>
+            </label>
+          </div>
+          <div id="comparisonStats" class="comparison__output">
+            <p class="empty-state">Añade dos jugadores para comparar sus atributos.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        Inspirado en FIFA&nbsp;26 · Imagina versiones mobile, dashboards para cuerpos técnicos o
+        integraciones con sensores IoT para llevar el scouting al siguiente nivel.
+      </small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script>
+      const form = document.getElementById('playerForm');
+      const resetBtn = document.getElementById('resetForm');
+      const playerListEl = document.getElementById('playerList');
+      const selectedPlayerCard = document.getElementById('selectedPlayerCard');
+      const playerASelect = document.getElementById('playerASelect');
+      const playerBSelect = document.getElementById('playerBSelect');
+      const comparisonStats = document.getElementById('comparisonStats');
+      const radarContext = document.getElementById('playerRadar').getContext('2d');
+      const rangeInputs = document.querySelectorAll('.skill-range');
+
+      const radarLabels = [
+        'Velocidad',
+        'Resistencia',
+        'Salto',
+        'Regate',
+        'Fuerza de disparo'
+      ];
+
+      const metricMap = [
+        { key: 'speed', label: 'Velocidad' },
+        { key: 'stamina', label: 'Resistencia' },
+        { key: 'jump', label: 'Salto' },
+        { key: 'dribble', label: 'Regate' },
+        { key: 'shotPower', label: 'Fuerza de disparo' }
+      ];
+
+      let players = [];
+      let selectedPlayerId = null;
+      let radarChart = null;
+
+      const syncRangeOutputs = () => {
+        rangeInputs.forEach((input) => {
+          const display = document.getElementById(input.dataset.display);
+          if (display) {
+            display.textContent = input.value;
+          }
+        });
+      };
+
+      rangeInputs.forEach((input) => {
+        input.addEventListener('input', () => {
+          const display = document.getElementById(input.dataset.display);
+          if (display) {
+            display.textContent = input.value;
+          }
+        });
+      });
+
+      const serializePlayer = (formData) => {
+        const clubsText = formData.get('clubHistory') || '';
+        const clubs = clubsText
+          .split(';')
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        return {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+          fullName: formData.get('fullName').trim(),
+          height: Number(formData.get('height')),
+          weight: Number(formData.get('weight')),
+          birthPlace: formData.get('birthPlace').trim(),
+          birthCountry: formData.get('birthCountry').trim(),
+          currentClub: formData.get('currentClub').trim(),
+          strongFoot: formData.get('strongFoot'),
+          clubHistory: clubs,
+          speed: Number(formData.get('speed')),
+          stamina: Number(formData.get('stamina')),
+          jump: Number(formData.get('jump')),
+          dribble: Number(formData.get('dribble')),
+          shotPower: Number(formData.get('shotPower'))
+        };
+      };
+
+      const renderPlayerList = () => {
+        if (!players.length) {
+          playerListEl.innerHTML =
+            '<p class="empty-state">Aún no hay jugadores registrados.</p>';
+          return;
+        }
+
+        playerListEl.innerHTML = players
+          .map(
+            (player) => `
+            <article class="player-chip ${
+              player.id === selectedPlayerId ? 'player-chip--active' : ''
+            }">
+              <div>
+                <p class="chip-name">${player.fullName}</p>
+                <p class="chip-meta">${player.currentClub || 'Agente libre'} • ${
+              player.strongFoot
+            }</p>
+              </div>
+              <button type="button" data-player-id="${player.id}">
+                Ver radar
+              </button>
+            </article>
+          `
+          )
+          .join('');
+      };
+
+      const renderPlayerCard = (player) => {
+        if (!player) {
+          selectedPlayerCard.innerHTML =
+            '<p class="placeholder">Registra un jugador para iniciar.</p>';
+          return;
+        }
+
+        const clubs =
+          player.clubHistory.length > 0
+            ? player.clubHistory
+                .map((club) => `<span class="club-tag">${club}</span>`)
+                .join('')
+            : '<span class="club-tag club-tag--empty">Sin historial cargado</span>';
+
+        selectedPlayerCard.innerHTML = `
+          <p class="player-card__club">${player.currentClub || 'Agente libre'}</p>
+          <h3>${player.fullName}</h3>
+          <dl class="bio-grid">
+            <div>
+              <dt>Altura</dt>
+              <dd>${player.height || '—'} cm</dd>
+            </div>
+            <div>
+              <dt>Peso</dt>
+              <dd>${player.weight || '—'} kg</dd>
+            </div>
+            <div>
+              <dt>Pierna hábil</dt>
+              <dd>${player.strongFoot}</dd>
+            </div>
+            <div>
+              <dt>Nacimiento</dt>
+              <dd>${player.birthPlace || '—'}, ${player.birthCountry || '—'}</dd>
+            </div>
+          </dl>
+          <div class="club-history">
+            <p>Historial</p>
+            <div class="club-history__tags">
+              ${clubs}
+            </div>
+          </div>
+        `;
+      };
+
+      const renderRadar = (player) => {
+        if (radarChart) {
+          radarChart.destroy();
+        }
+
+        if (!player) {
+          radarChart = null;
+          return;
+        }
+
+        radarChart = new Chart(radarContext, {
+          type: 'radar',
+          data: {
+            labels: radarLabels,
+            datasets: [
+              {
+                label: player.fullName,
+                data: [
+                  player.speed,
+                  player.stamina,
+                  player.jump,
+                  player.dribble,
+                  player.shotPower
+                ],
+                backgroundColor: 'rgba(72, 149, 239, 0.25)',
+                borderColor: 'rgba(72, 149, 239, 1)',
+                borderWidth: 2,
+                pointBackgroundColor: '#fff'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              r: {
+                angleLines: { color: 'rgba(255,255,255,0.15)' },
+                grid: { color: 'rgba(255,255,255,0.15)' },
+                suggestedMin: 0,
+                suggestedMax: 99,
+                ticks: {
+                  backdropColor: 'transparent',
+                  color: '#cfd8ff',
+                  stepSize: 20
+                },
+                pointLabels: {
+                  color: '#f4f6ff',
+                  font: { size: 11, family: 'Space Grotesk' }
+                }
+              }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      };
+
+      const updateComparisonOptions = () => {
+        const baseOption = '<option value="">Selecciona</option>';
+        const options = players
+          .map(
+            (player) =>
+              `<option value="${player.id}">${player.fullName} (${player.currentClub || 'Libre'})</option>`
+          )
+          .join('');
+
+        [playerASelect, playerBSelect].forEach((select) => {
+          const currentValue = select.value;
+          select.innerHTML = baseOption + options;
+          if (players.some((p) => p.id === currentValue)) {
+            select.value = currentValue;
+          }
+        });
+      };
+
+      const renderComparison = () => {
+        const playerA = players.find((p) => p.id === playerASelect.value);
+        const playerB = players.find((p) => p.id === playerBSelect.value);
+
+        if (!playerA || !playerB) {
+          comparisonStats.innerHTML =
+            '<p class="empty-state">Elige dos jugadores distintos para comparar.</p>';
+          return;
+        }
+
+        if (playerA.id === playerB.id) {
+          comparisonStats.innerHTML =
+            '<p class="empty-state">Selecciona jugadores diferentes.</p>';
+          return;
+        }
+
+        const rows = metricMap
+          .map((metric) => {
+            const valA = playerA[metric.key];
+            const valB = playerB[metric.key];
+            const winner =
+              valA === valB ? 'tie' : valA > valB ? 'a-best' : 'b-best';
+
+            return `
+              <tr>
+                <td>${metric.label}</td>
+                <td class="${winner === 'a-best' ? 'best' : ''}">${valA}</td>
+                <td class="${winner === 'b-best' ? 'best' : ''}">${valB}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const sameClub =
+          playerA.currentClub && playerA.currentClub === playerB.currentClub;
+
+        comparisonStats.innerHTML = `
+          <div class="comparison__summary">
+            <h4>${playerA.fullName} vs ${playerB.fullName}</h4>
+            <p>${sameClub ? 'Duelo interno del club' : 'Comparativa interclubes'}</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Atributo</th>
+                <th>${playerA.fullName.split(' ')[0]}</th>
+                <th>${playerB.fullName.split(' ')[0]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        `;
+      };
+
+      const setSelectedPlayer = (playerId) => {
+        selectedPlayerId = playerId;
+        const player = players.find((p) => p.id === playerId);
+        renderPlayerCard(player);
+        renderRadar(player);
+        renderPlayerList();
+      };
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const player = serializePlayer(formData);
+        players = [player, ...players];
+        renderPlayerList();
+        updateComparisonOptions();
+        setSelectedPlayer(player.id);
+        renderComparison();
+        form.reset();
+        syncRangeOutputs();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        setTimeout(syncRangeOutputs, 0);
+      });
+
+      playerListEl.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-player-id]');
+        if (!button) return;
+        setSelectedPlayer(button.dataset.playerId);
+      });
+
+      [playerASelect, playerBSelect].forEach((select) =>
+        select.addEventListener('change', renderComparison)
+      );
+
+      syncRangeOutputs();
+    </script>
+  </body>
 </html>

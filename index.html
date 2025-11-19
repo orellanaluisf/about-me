@@ -1,27 +1,166 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-	<title>About me</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FIFA Player Manager - Gestión de Jugadores</title>
 	<link rel="stylesheet" type="text/css" href="main.css">
 </head>
 <body>
-	<div>
-	<h1>
-		Luis F. Orellana
-	</h1> 
-	I'm an aspiring full stack web developer. I love coding, playing, coaching and refereeing futsal.
-	<h2>
-		Skills
-	</h2>
-	<ul>
-		<li>HTML</li>
-		<li>CSS</li>
-		<li>JavaScript</li>
-		<li>jQuery</li>
-	</ul>
-		<h2>Contact Info</h2>
-		Facebook: <a href="https://www.facebook.com/NaplesFutsal/" > Naples Futsal </a>
+	<div class="container">
+		<header>
+			<h1>⚽ FIFA Player Manager</h1>
+			<p class="subtitle">Gestiona y compara jugadores como en FIFA 26</p>
+		</header>
+
+		<!-- Formulario de Jugador -->
+		<section class="form-section">
+			<h2>📝 Agregar/Editar Jugador</h2>
+			<form id="playerForm">
+				<div class="form-group">
+					<label for="playerName">Nombre Completo *</label>
+					<input type="text" id="playerName" required>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label for="height">Altura (cm) *</label>
+						<input type="number" id="height" min="150" max="220" required>
+					</div>
+					<div class="form-group">
+						<label for="weight">Peso (kg) *</label>
+						<input type="number" id="weight" min="50" max="120" required>
+					</div>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label for="birthPlace">Lugar de Nacimiento *</label>
+						<input type="text" id="birthPlace" required>
+					</div>
+					<div class="form-group">
+						<label for="birthCountry">País de Nacimiento *</label>
+						<input type="text" id="birthCountry" required>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="preferredFoot">Pierna Más Hábil *</label>
+					<select id="preferredFoot" required>
+						<option value="">Seleccionar...</option>
+						<option value="Izquierda">Izquierda</option>
+						<option value="Derecha">Derecha</option>
+						<option value="Ambas">Ambas</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="currentClub">Club Actual *</label>
+					<input type="text" id="currentClub" required>
+				</div>
+
+				<div class="form-group">
+					<label for="clubHistory">Historial de Clubes (separados por comas)</label>
+					<input type="text" id="clubHistory" placeholder="Ej: Real Madrid, Barcelona, PSG">
+				</div>
+
+				<h3>Habilidades (0-100)</h3>
+				<div class="skills-grid">
+					<div class="form-group">
+						<label for="speed">Velocidad</label>
+						<input type="range" id="speed" min="0" max="100" value="50" class="skill-slider">
+						<span class="skill-value" id="speedValue">50</span>
+					</div>
+					<div class="form-group">
+						<label for="stamina">Resistencia</label>
+						<input type="range" id="stamina" min="0" max="100" value="50" class="skill-slider">
+						<span class="skill-value" id="staminaValue">50</span>
+					</div>
+					<div class="form-group">
+						<label for="jumping">Salto Alto</label>
+						<input type="range" id="jumping" min="0" max="100" value="50" class="skill-slider">
+						<span class="skill-value" id="jumpingValue">50</span>
+					</div>
+					<div class="form-group">
+						<label for="dribbling">Regate</label>
+						<input type="range" id="dribbling" min="0" max="100" value="50" class="skill-slider">
+						<span class="skill-value" id="dribblingValue">50</span>
+					</div>
+					<div class="form-group">
+						<label for="shooting">Fuerza de Disparo</label>
+						<input type="range" id="shooting" min="0" max="100" value="50" class="skill-slider">
+						<span class="skill-value" id="shootingValue">50</span>
+					</div>
+				</div>
+
+				<div class="form-actions">
+					<button type="submit" id="saveBtn">💾 Guardar Jugador</button>
+					<button type="button" id="clearBtn">🗑️ Limpiar Formulario</button>
+				</div>
+			</form>
+		</section>
+
+		<!-- Lista de Jugadores -->
+		<section class="players-section">
+			<h2>👥 Jugadores Guardados</h2>
+			<div id="playersList" class="players-list"></div>
+		</section>
+
+		<!-- Visualización del Jugador -->
+		<section class="display-section" id="displaySection" style="display: none;">
+			<h2>📊 Perfil del Jugador</h2>
+			<div class="player-display">
+				<div class="player-info">
+					<h3 id="displayName"></h3>
+					<div class="info-grid">
+						<div class="info-item">
+							<span class="info-label">Altura:</span>
+							<span id="displayHeight"></span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Peso:</span>
+							<span id="displayWeight"></span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Nacimiento:</span>
+							<span id="displayBirth"></span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Pierna Hábil:</span>
+							<span id="displayFoot"></span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Club Actual:</span>
+							<span id="displayCurrentClub"></span>
+						</div>
+						<div class="info-item">
+							<span class="info-label">Historial:</span>
+							<span id="displayHistory"></span>
+						</div>
+					</div>
+				</div>
+				<div class="radar-container">
+					<canvas id="radarChart"></canvas>
+				</div>
+			</div>
+		</section>
+
+		<!-- Comparación de Jugadores -->
+		<section class="comparison-section" id="comparisonSection" style="display: none;">
+			<h2>⚖️ Comparación de Jugadores</h2>
+			<div class="comparison-controls">
+				<select id="comparePlayer1">
+					<option value="">Seleccionar Jugador 1...</option>
+				</select>
+				<select id="comparePlayer2">
+					<option value="">Seleccionar Jugador 2...</option>
+				</select>
+				<button id="compareBtn">Comparar</button>
+			</div>
+			<div id="comparisonDisplay" class="comparison-display"></div>
+		</section>
 	</div>
 
+	<script src="app.js"></script>
 </body>
 </html>
